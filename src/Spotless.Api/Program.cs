@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Spotless.Api.Data;
+using Spotless.Api.Modules.Access;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +10,8 @@ builder.Services.AddDbContext<SpotlessDbContext>(options =>
     options.UseNpgsql(
         builder.Configuration.GetConnectionString("Default"),
         npgsql => npgsql.UseNetTopologySuite()));
+
+builder.Services.AddAccessModule();
 
 // TODO: logowanie i role (notatka 19.11)
 
