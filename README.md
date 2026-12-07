@@ -1,17 +1,17 @@
-# Spotless – backend (ASP.NET Core 8)
+# Spotless – backend (ASP.NET Core 10)
 
 Wspólne REST API dla wersji web i (później) mobilnej. Baza: PostgreSQL + PostGIS.
 
 ## Uruchomienie (pierwszy raz)
 
-Potrzebne: .NET 8 SDK, Docker Desktop.
+Potrzebne: .NET 10 SDK, Docker Desktop.
 
 ```bash
 # 1. baza danych
 docker compose up -d
 
 # 2. narzędzie do migracji (raz na komputer)
-dotnet tool install --global dotnet-ef --version 8.0.11
+dotnet tool install --global dotnet-ef
 
 # 3. API
 cd src/Spotless.Api
