@@ -32,6 +32,7 @@ public class PhotoConfiguration : IEntityTypeConfiguration<Photo>
     {
         e.Property(x => x.Location).HasColumnType("geography (point, 4326)");
         e.HasOne<Reservation>().WithMany().HasForeignKey(x => x.ReservationId).OnDelete(DeleteBehavior.Restrict);
+        e.HasOne<Incident>().WithMany().HasForeignKey(x => x.IncidentId).OnDelete(DeleteBehavior.Restrict);
     }
 }
 
@@ -42,5 +43,7 @@ public class IncidentConfiguration : IEntityTypeConfiguration<Incident>
         e.HasOne<Reservation>().WithMany().HasForeignKey(x => x.ReservationId).OnDelete(DeleteBehavior.Restrict);
         e.HasOne<Reservation>().WithMany().HasForeignKey(x => x.ReplacementReservationId).OnDelete(DeleteBehavior.Restrict);
         e.HasOne<User>().WithMany().HasForeignKey(x => x.ResolvedById).OnDelete(DeleteBehavior.SetNull);
+        e.Property(x => x.Location).HasColumnType("geography (point, 4326)");
+        e.HasIndex(x => new { x.Status, x.CreatedAt });
     }
 }

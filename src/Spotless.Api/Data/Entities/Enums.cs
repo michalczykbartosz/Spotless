@@ -27,4 +27,7 @@ public enum OpenSource { Lpr, App, Manual, Operator }
 public enum EntryResult { Opened, Denied }
 
 public enum IncidentType { SpotOccupied, Damage, Overstay }
-public enum IncidentStatus { Open, InProgress, Resolved, Rejected }
+// Osoba 5: Open = przyjęte, ProposalOffered = kierowca dostał propozycje miejsc zastępczych,
+// Escalated = u konsultanta (brak GPS, limit, brak wolnych miejsc), Unjustified = nadużycie po kontroli
+public enum IncidentStatus { Open, InProgress, Resolved, Rejected, ProposalOffered, Escalated, Unjustified }
+public enum IncidentResolver { System, Consultant }

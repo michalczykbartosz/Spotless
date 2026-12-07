@@ -207,6 +207,15 @@ namespace Spotless.Api.Data.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("text");
 
+                    b.Property<string>("EscalationReason")
+                        .HasColumnType("text");
+
+                    b.Property<Point>("Location")
+                        .HasColumnType("geography (point, 4326)");
+
+                    b.Property<double?>("LocationAccuracyM")
+                        .HasColumnType("double precision");
+
                     b.Property<Guid?>("ReplacementReservationId")
                         .HasColumnType("uuid");
 
@@ -215,6 +224,9 @@ namespace Spotless.Api.Data.Migrations
 
                     b.Property<DateTimeOffset?>("ResolvedAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ResolvedBy")
+                        .HasColumnType("text");
 
                     b.Property<Guid?>("ResolvedById")
                         .HasColumnType("uuid");
@@ -234,6 +246,8 @@ namespace Spotless.Api.Data.Migrations
                     b.HasIndex("ReservationId");
 
                     b.HasIndex("ResolvedById");
+
+                    b.HasIndex("Status", "CreatedAt");
 
                     b.ToTable("Incidents");
                 });
@@ -325,6 +339,9 @@ namespace Spotless.Api.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<Guid?>("IncidentId")
+                        .HasColumnType("uuid");
+
                     b.Property<Point>("Location")
                         .HasColumnType("geography (point, 4326)");
 
@@ -350,6 +367,8 @@ namespace Spotless.Api.Data.Migrations
                         .HasColumnType("boolean");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("IncidentId");
 
                     b.HasIndex("ReservationId");
 
@@ -652,6 +671,11 @@ namespace Spotless.Api.Data.Migrations
 
             modelBuilder.Entity("Spotless.Api.Data.Entities.Photo", b =>
                 {
+                    b.HasOne("Spotless.Api.Data.Entities.Incident", null)
+                        .WithMany()
+                        .HasForeignKey("IncidentId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Spotless.Api.Data.Entities.Reservation", null)
                         .WithMany()
                         .HasForeignKey("ReservationId")
