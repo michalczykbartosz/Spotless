@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: spotless-db
+    environment:
+      POSTGRES_DB: spotless
+      POSTGRES_USER: spotless
+      POSTGRES_PASSWORD: spotless
+    ports:
+      - "5432:5432"
+    volumes:
+      - spotless-db-data:/var/lib/postgresql/data
+
+volumes:
+  spotless-db-data:
