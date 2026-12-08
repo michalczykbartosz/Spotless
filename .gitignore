@@ -482,3 +482,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# zdjęcia zgłoszeń zapisywane lokalnie (Modules/Support)
+uploads/
