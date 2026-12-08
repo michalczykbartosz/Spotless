@@ -4,6 +4,7 @@ using Spotless.Api.Data;
 
 using Spotless.Api.Modules.Access;
 using Spotless.Api.Modules.Support;
+using Spotless.Api.Modules.Companies;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +21,7 @@ builder.Services.AddAccessModule(builder.Configuration);
 
 // Moduły
 builder.Services.AddSupportModule(builder.Configuration);   // Osoba 5 – Mateusz
+builder.Services.AddCompaniesModule(builder.Configuration); // Osoba 3 – Oskar
 
 builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
