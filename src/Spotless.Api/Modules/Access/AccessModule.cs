@@ -3,8 +3,13 @@ namespace Spotless.Api.Modules.Access;
 public static class AccessModule
 {
     /// <summary>Rejestracja serwisów modułu szlabanu.</summary>
-    public static IServiceCollection AddAccessModule(this IServiceCollection services)
+    public static IServiceCollection AddAccessModule(this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddOptions<AccessOptions>()
+            .Bind(configuration.GetSection(AccessOptions.SectionName))
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
+
         services.AddScoped<AccessPermissionService>();
         return services;
     }

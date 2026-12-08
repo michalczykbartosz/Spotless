@@ -11,7 +11,7 @@ builder.Services.AddDbContext<SpotlessDbContext>(options =>
         builder.Configuration.GetConnectionString("Default"),
         npgsql => npgsql.UseNetTopologySuite()));
 
-builder.Services.AddAccessModule();
+builder.Services.AddAccessModule(builder.Configuration);
 
 // TODO: logowanie i role (notatka 19.11)
 
