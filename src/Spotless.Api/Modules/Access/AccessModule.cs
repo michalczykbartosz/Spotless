@@ -10,6 +10,7 @@ public static class AccessModule
             .ValidateDataAnnotations()
             .ValidateOnStart();
 
+        services.AddSingleton<EntryEventAppendOnlyInterceptor>();
         services.AddScoped<AccessPermissionService>();
         return services;
     }

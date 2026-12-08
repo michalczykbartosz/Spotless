@@ -6,10 +6,11 @@ using Spotless.Api.Modules.Access;
 var builder = WebApplication.CreateBuilder(args);
 
 // Baza danych: PostgreSQL + PostGIS
-builder.Services.AddDbContext<SpotlessDbContext>(options =>
+builder.Services.AddDbContext<SpotlessDbContext>((sp, options) =>
     options.UseNpgsql(
-        builder.Configuration.GetConnectionString("Default"),
-        npgsql => npgsql.UseNetTopologySuite()));
+            builder.Configuration.GetConnectionString("Default"),
+            npgsql => npgsql.UseNetTopologySuite())
+        .AddInterceptors(sp.GetRequiredService<EntryEventAppendOnlyInterceptor>()));
 
 builder.Services.AddAccessModule(builder.Configuration);
 
