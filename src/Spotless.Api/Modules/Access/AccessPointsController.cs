@@ -66,4 +66,40 @@ public class AccessPointsController(SpotlessDbContext db) : ControllerBase
 
         return points.Select(AccessPointDto.From).ToList();
     }
+
+    /// <summary>
+    /// Lista tablic dla kontrolera przy bramie (lokalna lista na 24 h).
+    /// Bez changedSince: aktywne uprawnienia na najbliższe 24 h.
+    /// Z changedSince: wszystko, co zmieniło się od tej chwili – także odwołane,
+    /// żeby kontroler mógł je usunąć u siebie.
+    /// </summary>
+    // TODO: autoryzacja certyfikatem urządzenia kontrolera
+    [HttpGet("{id:guid}/permissions")]
+    public async Task<ActionResult<List<AccessPermissionDto>>> GetPermissions(
+        Guid id, [FromQuery] DateTimeOffset? changedSince, CancellationToken ct)
+    {
+        var point = await db.AccessPoints.FindAsync([id], ct);
+        if (point is null)
+            return NotFound(new { message = "Punkt dostępu nie istnieje" });
+
+        var query = db.AccessPermissions.Where(p => p.ParkingId == point.ParkingId);
+
+        if (changedSince is { } since)
+        {
+            var sinceUtc = since.ToUniversalTime();
+            query = query.Where(p => p.UpdatedAt > sinceUtc);
+        }
+        else
+        {
+            var now = DateTimeOffset.UtcNow;
+            var horizon = now.AddHours(24);
+            query = query.Where(p =>
+                p.Status == PermissionStatus.Active &&
+                p.EntryTo > now &&
+                p.EntryFrom < horizon);
+        }
+
+        var permissions = await query.OrderBy(p => p.EntryFrom).ToListAsync(ct);
+        return permissions.Select(AccessPermissionDto.From).ToList();
+    }
 }
