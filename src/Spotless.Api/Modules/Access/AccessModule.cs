@@ -12,6 +12,7 @@ public static class AccessModule
 
         services.AddSingleton<EntryEventAppendOnlyInterceptor>();
         services.AddScoped<AccessPermissionService>();
+        services.AddHostedService<EntryEventRetentionService>();
         return services;
     }
 }
