@@ -51,6 +51,7 @@ public class SpotlessDbContext(DbContextOptions<SpotlessDbContext> options) : Db
         b.Properties<EntryResult>().HaveConversion<string>();
         b.Properties<IncidentType>().HaveConversion<string>();
         b.Properties<IncidentStatus>().HaveConversion<string>();
+        b.Properties<IncidentResolver>().HaveConversion<string>();
 
         b.Properties<decimal>().HavePrecision(10, 2);
     }

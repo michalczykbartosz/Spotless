@@ -1,7 +1,9 @@
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Spotless.Api.Data;
+
 using Spotless.Api.Modules.Access;
+using Spotless.Api.Modules.Support;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +17,9 @@ builder.Services.AddDbContext<SpotlessDbContext>((sp, options) =>
 builder.Services.AddAccessModule(builder.Configuration);
 
 // TODO: logowanie i role (notatka 19.11)
+
+// Moduły
+builder.Services.AddSupportModule(builder.Configuration);   // Osoba 5 – Mateusz
 
 builder.Services.AddControllers()
     .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
