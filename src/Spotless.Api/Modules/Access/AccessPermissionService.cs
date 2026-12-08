@@ -60,4 +60,29 @@ public class AccessPermissionService(SpotlessDbContext db)
         await db.SaveChangesAsync(ct);
         return PermissionResult.Ok(permission);
     }
+
+    /// <summary>
+    /// RB-06: anulowanie lub wygaśnięcie rezerwacji odwołuje uprawnienie.
+    /// Status pojazdu zostaje bez zmian – wyjazd jest zawsze dozwolony (RB-03).
+    /// Zwraca false, gdy rezerwacja nie ma aktywnego uprawnienia.
+    /// </summary>
+    public async Task<bool> RevokeForReservationAsync(Guid reservationId, CancellationToken ct = default)
+    {
+        var active = await db.AccessPermissions
+            .Where(p => p.ReservationId == reservationId && p.Status == PermissionStatus.Active)
+            .ToListAsync(ct);
+
+        if (active.Count == 0)
+            return false;
+
+        var now = DateTimeOffset.UtcNow;
+        foreach (var permission in active)
+        {
+            permission.Status = PermissionStatus.Revoked;
+            permission.UpdatedAt = now;
+        }
+
+        await db.SaveChangesAsync(ct);
+        return true;
+    }
 }

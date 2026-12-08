@@ -25,4 +25,12 @@ public class AccessPermissionsController(AccessPermissionService permissions) : 
             _ => StatusCode(StatusCodes.Status500InternalServerError)
         };
     }
+
+    /// <summary>Odwołuje uprawnienie po anulowaniu rezerwacji.</summary>
+    [HttpDelete]
+    public async Task<IActionResult> Revoke(Guid reservationId, CancellationToken ct)
+    {
+        var revoked = await permissions.RevokeForReservationAsync(reservationId, ct);
+        return revoked ? NoContent() : NotFound(new { message = "Brak aktywnego uprawnienia dla tej rezerwacji" });
+    }
 }
