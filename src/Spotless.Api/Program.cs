@@ -1,15 +1,20 @@
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Spotless.Api.Data;
+
+using Spotless.Api.Modules.Access;
 using Spotless.Api.Modules.Support;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Baza danych: PostgreSQL + PostGIS
-builder.Services.AddDbContext<SpotlessDbContext>(options =>
+builder.Services.AddDbContext<SpotlessDbContext>((sp, options) =>
     options.UseNpgsql(
-        builder.Configuration.GetConnectionString("Default"),
-        npgsql => npgsql.UseNetTopologySuite()));
+            builder.Configuration.GetConnectionString("Default"),
+            npgsql => npgsql.UseNetTopologySuite())
+        .AddInterceptors(sp.GetRequiredService<EntryEventAppendOnlyInterceptor>()));
+
+builder.Services.AddAccessModule(builder.Configuration);
 
 // TODO: logowanie i role (notatka 19.11)
 
