@@ -31,6 +31,7 @@ public class AccessDemoController(SpotlessDbContext db, IWebHostEnvironment env)
             return NotFound();
 
         static Point At(double lat, double lng) => new(lng, lat) { SRID = 4326 };
+        const EntryMode AllModes = EntryMode.Lpr | EntryMode.Pin | EntryMode.App;
 
         var driver = new User
         {
@@ -55,8 +56,8 @@ public class AccessDemoController(SpotlessDbContext db, IWebHostEnvironment env)
             HourlyRate = 6,
             Deposit = 100
         };
-        var entry = new AccessPoint { Parking = parking, Name = "Brama Północna – wjazd", Direction = AccessDirection.Entry };
-        var exit = new AccessPoint { Parking = parking, Name = "Brama Północna – wyjazd", Direction = AccessDirection.Exit };
+        var entry = new AccessPoint { Parking = parking, Name = "Brama Północna – wjazd", Direction = AccessDirection.Entry, Modes = AllModes };
+        var exit = new AccessPoint { Parking = parking, Name = "Brama Północna – wyjazd", Direction = AccessDirection.Exit, Modes = AllModes };
 
         // Rezerwacja od pełnej minuty za godzinę, na 4 godziny
         var now = DateTimeOffset.UtcNow;

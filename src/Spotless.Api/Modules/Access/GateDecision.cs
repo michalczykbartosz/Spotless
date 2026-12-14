@@ -5,7 +5,7 @@ namespace Spotless.Api.Modules.Access;
 /// <summary>Odczyt kamery przy bramie.</summary>
 public record PlateRead(string Plate, int Confidence, DateTimeOffset At);
 
-public enum DenyReason { LowConfidence, NoPermission, Revoked, OutsideWindow, AlreadyInside }
+public enum DenyReason { LowConfidence, NoPermission, Revoked, OutsideWindow, AlreadyInside, TooFar }
 
 public record GateDecision(bool Open, AccessPermission? Permission, DenyReason? Reason, string? Message)
 {

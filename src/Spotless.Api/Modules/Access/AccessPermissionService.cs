@@ -4,13 +4,15 @@ using Spotless.Api.Data.Entities;
 
 namespace Spotless.Api.Modules.Access;
 
-public enum PermissionError { None, ReservationNotFound, ReservationNotPaid, InvalidPlate }
+public enum PermissionError { None, ReservationNotFound, ReservationNotPaid, InvalidPlate, NoActivePermission }
 
 public record PermissionResult(AccessPermission? Permission, PermissionError Error)
 {
     public static PermissionResult Ok(AccessPermission permission) => new(permission, PermissionError.None);
     public static PermissionResult Fail(PermissionError error) => new(null, error);
 }
+
+public record PinResult(string? Pin, AccessPermission? Permission, PermissionError Error);
 
 /// <summary>Zamiana rezerwacji na uprawnienie wjazdu na szlaban.</summary>
 public class AccessPermissionService(SpotlessDbContext db)
@@ -84,5 +86,39 @@ public class AccessPermissionService(SpotlessDbContext db)
 
         await db.SaveChangesAsync(ct);
         return true;
+    }
+
+    /// <summary>
+    /// Generuje jednorazowy PIN do szlabanu dla aktywnego uprawnienia.
+    /// Nowy PIN zastępuje poprzedni. Kod jest unikalny wśród aktywnych uprawnień parkingu.
+    /// </summary>
+    public async Task<PinResult> GeneratePinAsync(Guid reservationId, CancellationToken ct = default)
+    {
+        var permission = await db.AccessPermissions.FirstOrDefaultAsync(
+            p => p.ReservationId == reservationId && p.Status == PermissionStatus.Active, ct);
+
+        if (permission is null)
+            return new PinResult(null, null, PermissionError.NoActivePermission);
+
+        var usedHashes = await db.AccessPermissions
+            .Where(p => p.ParkingId == permission.ParkingId
+                        && p.Status == PermissionStatus.Active
+                        && p.Id != permission.Id
+                        && p.Pin != null)
+            .Select(p => p.Pin!)
+            .ToListAsync(ct);
+
+        string pin;
+        do
+        {
+            pin = PinCode.Generate();
+        }
+        while (usedHashes.Contains(PinCode.Hash(pin)));
+
+        permission.Pin = PinCode.Hash(pin);
+        permission.UpdatedAt = DateTimeOffset.UtcNow;
+        await db.SaveChangesAsync(ct);
+
+        return new PinResult(pin, permission, PermissionError.None);
     }
 }

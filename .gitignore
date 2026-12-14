@@ -485,3 +485,7 @@ $RECYCLE.BIN/
 
 # zdjęcia zgłoszeń zapisywane lokalnie (Modules/Support)
 uploads/
+
+# Claude Code – prywatne ustawienia i notatki (nie trafiają do repo)
+.claude/settings.local.json
+CLAUDE.local.md

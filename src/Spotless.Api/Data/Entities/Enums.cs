@@ -23,7 +23,7 @@ public enum AccessDirection { Entry, Exit }
 [Flags] public enum EntryMode { None = 0, Lpr = 1, Pin = 2, App = 4 }
 public enum PermissionStatus { Active, Revoked, Expired }
 public enum VehiclePresence { Outside, Inside }
-public enum OpenSource { Lpr, App, Manual, Operator }
+public enum OpenSource { Lpr, App, Manual, Operator, Pin }
 public enum EntryResult { Opened, Denied }
 
 public enum IncidentType { SpotOccupied, Damage, Overstay }
