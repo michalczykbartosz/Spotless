@@ -1,15 +1,19 @@
-# Dokumentacja Spotless – PRD i SRS
+# Dokumentacja projektu Spotless
+
+Kod: `src/`, instrukcja dla agentów AI: `/AGENTS.md`. Folder ma dwie części: dokumentację wymagań (PRD i SRS) oraz dokumentację pracy z agentem AI.
+
+## Część 1 – PRD i SRS
 
 W tym folderze zespół Spotless ustala, co powinno znaleźć się w dokumencie **PRD** (Product Requirements Document), a co w **SRS** (Software Requirements Specification). Każdą sekcję ilustrujemy przykładem z naszego projektu – platformy do wynajmu wolnych miejsc parkingowych (prywatnych B2C i firmowych B2B).
 
-## Jak czytać
+### Jak czytać
 
 1. [Czym różni się PRD od SRS](01-prd-vs-srs.md) – funkcje dokumentów, odbiorcy, poziom szczegółu.
 2. [Podział informacji](02-podzial-informacji.md) – tabela: który element trafia do którego dokumentu i dlaczego.
 3. Proponowana zawartość **PRD** (`prd/`) i **SRS** (`srs/`) – każda sekcja ma opis, uzasadnienie i przykład ze Spotless.
 4. [Decyzje zespołu](decyzje/) – ważniejsze decyzje w formacie ADR, z uzasadnieniem.
 
-## Struktura
+### Struktura
 
 | Plik | Zawartość | Odpowiada |
 |---|---|---|
@@ -27,9 +31,26 @@ W tym folderze zespół Spotless ustala, co powinno znaleźć się w dokumencie 
 | `srs/05-interfejsy-i-dane.md` | REST API, model danych, integracje | Wiktor Kościółek |
 | `decyzje/` | rejestr decyzji (ADR) | autor podany w każdej decyzji |
 
-## Konwencje
+### Konwencje
 
 - Przykłady z projektu oznaczamy blokiem **„Przykład ze Spotless”**.
 - Identyfikatory wymagań w SRS mają prefiks modułu (`SR`, `OW`, `B2B`, `AC`, `SUP`), żeby nie powtarzały się między osobami.
 - Każda decyzja zespołu to osobny plik w `decyzje/` według [szablonu](decyzje/000-szablon.md).
 - Wspólnie opracowane pliki commitujemy z liniami `Co-authored-by:` dla wszystkich współautorów.
+
+## Część 2 – praca z agentem AI
+
+| Plik | Zawartość | Właściciel |
+|---|---|---|
+| [01-czego-potrzebuje-agent.md](01-czego-potrzebuje-agent.md) | ustalenia zespołu: czego potrzebuje agent AI, standardy, uzasadnienie | Adrian |
+| [02-wizja-i-persony.md](02-wizja-i-persony.md) | wizja produktu, źródła podaży, persony, granice systemu | Oskar |
+| [03-architektura.md](03-architektura.md) | architektura, moduły, model danych, przepływ, endpointy | Oskar |
+| [04-wymagania.md](04-wymagania.md) | reguły biznesowe, wymagania i KPI z analiz – wyciąg dla zespołu i agenta | Mateusz |
+| [05-zasady-wspolpracy.md](05-zasady-wspolpracy.md) | gałęzie, PR, commity, `Co-authored-by`, praca z agentem | Mateusz |
+| [06-bezpieczenstwo-agenta.md](06-bezpieczenstwo-agenta.md) | blokady agenta (Git, sekrety, pliki spoza projektu, push) | Bartosz |
+| [agent/CIAGLOSC.md](agent/CIAGLOSC.md) | ciągłość pracy agenta między sesjami – jak działa i jak używać | Wiktor |
+| [agent/stan/](agent/stan/) | pliki stanu pracy agenta – po jednym na gałąź | każdy swój |
+| [decyzje/](decyzje/README.md) | decyzje (ADR) z uzasadnieniem | autor decyzji |
+| [testy/](testy/README.md) | przebieg testów skilli, subagentów i ciągłości pracy, wyniki, poprawki | każdy swój |
+
+Skille agenta: `.claude/skills/`, subagenci: `.claude/agents/`, ustawienia i hooki: `.claude/`.
