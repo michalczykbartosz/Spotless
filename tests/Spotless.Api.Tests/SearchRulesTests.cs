@@ -32,9 +32,19 @@ public class SearchRulesTests
     public void Total_price_is_rate_times_hours_plus_service_fee() =>
         Assert.Equal(34.00m, SearchRules.TotalPrice(8m, Friday(17), Friday(21)));
 
+    /// <summary>RB-05: najkrótsza rezerwacja (30 min) – 8 zł/h × 0,5 h + 2 zł = 6,00 zł.</summary>
+    [Fact]
+    public void Price_for_30_minutes_is_half_rate_plus_service_fee() =>
+        Assert.Equal(6.00m, SearchRules.TotalPrice(8m, Friday(17), Friday(17, 30)));
+
     [Fact]
     public void Walk_time_for_350_m_is_5_minutes() =>
         Assert.Equal(5, SearchRules.WalkMinutes(350));
+
+    /// <summary>WF-01: 1000 m × 1,3 = 1300 m przy 5 km/h = 15,6 min → 16 min.</summary>
+    [Fact]
+    public void Walk_time_for_1_km_is_16_minutes() =>
+        Assert.Equal(16, SearchRules.WalkMinutes(1000));
 
     [Theory]
     [InlineData(16, 52, 17, 0)]
@@ -42,6 +52,10 @@ public class SearchRulesTests
     [InlineData(17, 1, 17, 15)]
     public void Now_rounds_up_to_next_quarter(int hour, int minute, int expectedHour, int expectedMinute) =>
         Assert.Equal(Friday(expectedHour, expectedMinute), SearchRules.NextQuarter(Friday(hour, minute)));
+
+    [Fact]
+    public void One_second_after_quarter_rounds_up_to_next_quarter() =>
+        Assert.Equal(Friday(17), SearchRules.NextQuarter(Friday(16, 45).AddSeconds(1)));
 
     [Fact]
     public void Spot_is_free_when_interval_fits_b2b_window() =>
@@ -98,6 +112,9 @@ public class SearchRulesTests
     [InlineData(16, 50, 21, 0, "kwadrans")]
     [InlineData(17, 0, 17, 15, "30 minut")]
     [InlineData(17, 0, 16, 0, "po początku")]
+    [InlineData(17, 0, 17, 30, null)]            // RB-04: dokładnie 30 min – dozwolone
+    [InlineData(17, 0, 17, 0, "po początku")]    // koniec = początek
+    [InlineData(17, 0, 21, 10, "kwadrans")]      // pełny początek, koniec poza kwadransem
     public void Validates_interval(int fromH, int fromM, int toH, int toM, string? expectedError)
     {
         var error = SearchRules.ValidateInterval(Friday(fromH, fromM), Friday(toH, toM), ThursdayMorning);
@@ -112,5 +129,36 @@ public class SearchRulesTests
         Assert.Contains("24 godziny", SearchRules.ValidateInterval(Friday(17), Friday(17).AddHours(25), ThursdayMorning));
         Assert.Contains("przeszłości", SearchRules.ValidateInterval(Friday(17), Friday(21), now: Friday(17, 1)));
         Assert.Contains("30 dni", SearchRules.ValidateInterval(Friday(17).AddDays(31), Friday(21).AddDays(31), ThursdayMorning));
+    }
+
+    /// <summary>RB-04: granice długości (SRS 03: od 30 min do 24 h) – 24 h przez północ dozwolone, kwadrans dłużej już nie.</summary>
+    [Fact]
+    public void Exactly_24_hours_is_allowed_but_24_hours_15_minutes_is_not()
+    {
+        Assert.Null(SearchRules.ValidateInterval(Friday(17), Friday(17).AddDays(1), ThursdayMorning));
+        Assert.Contains("24 godziny", SearchRules.ValidateInterval(Friday(17), Friday(17, 15).AddDays(1), ThursdayMorning));
+    }
+
+    [Fact]
+    public void Start_one_second_off_quarter_is_rejected() =>
+        Assert.Contains("kwadrans", SearchRules.ValidateInterval(Friday(17).AddSeconds(1), Friday(21), ThursdayMorning));
+
+    /// <summary>19.11: „na teraz” od najbliższego kwadransu – wcześniejszy kwadrans to już przeszłość, nawet o 1 s.</summary>
+    [Fact]
+    public void Start_may_be_next_quarter_but_not_one_second_in_past()
+    {
+        Assert.Null(SearchRules.ValidateInterval(Friday(17), Friday(21), now: Friday(16, 52)));
+        Assert.Contains("przeszłości", SearchRules.ValidateInterval(Friday(17), Friday(21), now: Friday(17).AddSeconds(1)));
+    }
+
+    /// <summary>RB-04: horyzont ze stałej (30 vs 7 dni – do ustalenia w grupie), więc test przeżyje tę decyzję.</summary>
+    [Fact]
+    public void Start_may_be_exactly_at_booking_horizon_but_not_a_quarter_later()
+    {
+        var now = Friday(17);
+        var last = now + SearchRules.BookingHorizon;
+
+        Assert.Null(SearchRules.ValidateInterval(last, last.AddHours(1), now));
+        Assert.Contains("naprzód", SearchRules.ValidateInterval(last.AddMinutes(15), last.AddHours(1), now));
     }
 }
