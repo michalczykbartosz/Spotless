@@ -57,7 +57,7 @@ ZDARZENIE_WJAZDU=`EntryEvent`, ZGLOSZENIE=`Incident`.
 
 ### Co jest w szkielecie
 
-- projekt ASP.NET Core 8 z połączeniem do PostgreSQL + PostGIS
+- projekt ASP.NET Core 10 (.NET 10) z połączeniem do PostgreSQL + PostGIS
 - wszystkie encje ze schematu bazy z Confluence + konfiguracja tabel
 - Swagger i `/health`
 - puste foldery na moduły – logiki, logowania i endpointów jeszcze nie ma
@@ -82,6 +82,14 @@ Geografia: `new Point(lng, lat) { SRID = 4326 }` – najpierw długość!
 - Nazwa migracji mówi, co zmienia, np. `AddPermissionPin`.
 - Jeśli po merge'u dwie migracje się kłócą: usuń SWOJĄ (`dotnet ef migrations remove`), wciągnij `main`,
   wygeneruj ją jeszcze raz.
+
+## Praca z agentem AI (Claude Code)
+
+- Instrukcja dla agenta: [`AGENTS.md`](AGENTS.md) (Claude Code czyta ją przez [`CLAUDE.md`](CLAUDE.md)).
+- Dokumentacja projektowa: [`docs/`](docs/README.md) – architektura, wymagania, zasady współpracy, decyzje (ADR).
+- Skille: `.claude/skills/`, subagenci: `.claude/agents/`, blokady i hooki: `.claude/settings.json`, `.claude/hooks/`.
+- Stan pracy agenta między sesjami: `docs/agent/stan/<gałąź>.md` – instrukcja w [`docs/agent/CIAGLOSC.md`](docs/agent/CIAGLOSC.md).
+- Wymagane dodatkowo: **Node.js 18+** (hooki agenta).
 
 ## Do ustalenia w grupie
 
