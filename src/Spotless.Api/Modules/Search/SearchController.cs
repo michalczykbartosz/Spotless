@@ -35,7 +35,7 @@ public sealed class SearchController(SpotSearch search) : ControllerBase
         var from = q.From ?? SearchRules.NextQuarter(DateTimeOffset.UtcNow);
         var to = q.To ?? from + SearchRules.DefaultDuration;
         var error = SearchRules.ValidateInterval(from, to, DateTimeOffset.UtcNow);
-        if (error is not null) return BadRequest(new { error });
+        if (error is not null) return BadRequest(new { message = error });
 
         var results = await search.SearchAsync(q, from, to, ct);
         return Ok(new { from, to, q.RadiusM, results });
