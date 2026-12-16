@@ -1,0 +1,131 @@
+/* Style GateKeepera (Bartosz): ciemny motyw. Korzystaj ze zmiennych z styles/tokens.css. */
+
+.gate-page {
+  min-height: calc(100vh - var(--header-height));
+  background: #0A1538;
+  color: #E7ECFF;
+}
+
+.gate-page h1,
+.gate-page h3 {
+  color: #fff;
+}
+
+.gate-page .page-header p,
+.gate-muted {
+  color: var(--color-primary-soft);
+}
+
+.gate-page .eyebrow { color: var(--color-primary-soft); }
+
+.gate-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.gate-selectors {
+  display: flex;
+  gap: 12px;
+}
+
+.gate-selectors .field label { color: var(--color-primary-soft); }
+
+.gate-selectors .input,
+.gate-input {
+  min-width: 240px;
+  border-color: #2A3B73;
+  background: var(--color-primary-dark);
+  color: #fff;
+}
+
+.gate-input { min-width: 0; width: 100%; }
+
+.gate-kpis { margin: 4px 0 20px; }
+
+.gate-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+.gate-card {
+  padding: 20px 22px;
+  border: 1px solid #22336A;
+  border-radius: var(--radius-lg);
+  background: var(--color-primary-dark);
+}
+
+.gate-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.gate-live {
+  color: #34D399;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gate-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.gate-table th {
+  padding: 10px 8px;
+  border-bottom: 1px solid #22336A;
+  color: var(--color-primary-soft);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.gate-table td {
+  padding: 11px 8px;
+  border-bottom: 1px solid #18285A;
+}
+
+.gate-plate {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.gate-status {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.gate-status-ok { background: rgba(14, 122, 79, .25); color: #4ADE9B; }
+.gate-status-denied { background: rgba(180, 83, 9, .25); color: var(--color-warning-border); }
+.gate-status-exit { background: rgba(255, 255, 255, .1); color: #B8C0DA; }
+
+.gate-camera-view {
+  display: grid;
+  place-items: center;
+  height: 180px;
+  border: 1px dashed #2A3B73;
+  border-radius: var(--radius-sm);
+  color: var(--color-primary-soft);
+  font-size: 14px;
+}
+
+.gate-sim-result { margin: 10px 0 0; }
+
+.gate-todo { margin-top: 24px; }

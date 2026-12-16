@@ -1,6 +1,6 @@
 # ADR-007: Technologia frontu – decyzja otwarta
 
-- Status: otwarta
+- Status: zastąpiona przez ADR-009 (`ADR-009-front-react-vite.md`, 2026-12-16)
 - Data: 2026-12-13
 - Autor: Oskar
 

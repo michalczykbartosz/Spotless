@@ -1,0 +1,78 @@
+/* Style panelu właścicielki (Adrian). Korzystaj ze zmiennych z styles/tokens.css. */
+
+.owner-spots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.owner-spot {
+  padding: 16px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.owner-spot-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.owner-spot-facts {
+  display: flex;
+  gap: 28px;
+  margin: 12px 0 0;
+}
+
+.owner-spot-facts dt {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.owner-spot-facts dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.owner-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+  align-items: start;
+}
+
+.owner-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.owner-day {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.owner-day-name {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.owner-slot {
+  padding: 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.owner-slot-time { font-family: var(--font-mono); font-size: 11px; }
+.owner-slot-available { background: #E3F4EC; color: var(--color-success); }
+.owner-slot-booked { background: #E6ECFD; color: var(--color-primary); }
+.owner-slot-blocked { background: var(--color-divider); color: var(--color-text-soft); }
+.owner-slot-empty { color: #A5ACC4; text-align: center; }

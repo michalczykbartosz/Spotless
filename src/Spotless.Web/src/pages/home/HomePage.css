@@ -1,0 +1,127 @@
+.home-hero {
+  padding: 64px 0 72px;
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, #17306F 100%);
+  color: #fff;
+}
+
+.home-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(380px, .8fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.home-hero-eyebrow {
+  color: var(--color-primary-soft);
+}
+
+.home-hero-title {
+  margin: 12px 0 16px;
+  color: #fff;
+  font-size: 46px;
+  line-height: 1.1;
+}
+
+.home-hero-lead {
+  max-width: 560px;
+  color: #C9D5FF;
+  font-size: 17px;
+}
+
+.home-search {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .25);
+  color: var(--color-text);
+}
+
+.home-search-times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.home-section {
+  padding-top: 56px;
+}
+
+.home-personas {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.home-persona {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.home-persona h3 {
+  margin: 4px 0 0;
+}
+
+.home-persona p {
+  flex: 1;
+  font-size: 14px;
+}
+
+.home-feature {
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.home-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 64px;
+  padding: 28px 32px;
+  border: 1px dashed #C4CADB;
+  border-radius: var(--radius-lg);
+  background: #F9FAFD;
+}
+
+.home-demo ol {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--color-text-soft);
+}
+
+.home-demo li { margin: 6px 0; }
+
+.home-demo code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--color-divider);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.home-demo-action {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.home-demo-ok {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: #E3F4EC;
+  color: var(--color-success);
+  font-weight: 600;
+}
