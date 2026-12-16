@@ -11,8 +11,9 @@ dodajemy nowy ADR i w starym wpisujemy status „Zastąpiona przez ADR-NNN”.
 | [004](ADR-004-blokady-agenta.md) | Blokady agenta w dwóch warstwach: uprawnienia + hook | przyjęta | Bartosz |
 | [005](ADR-005-ciaglosc-pracy.md) | Ciągłość pracy: plik stanu na gałąź + hooki SessionStart i Stop | przyjęta | Wiktor |
 | [006](ADR-006-b2b-poza-godzinami.md) | Parking firmowy wynajmowany tylko poza godzinami pracy | przyjęta | Oskar |
-| [007](ADR-007-front.md) | Technologia frontu – decyzja otwarta | otwarta | Oskar |
+| [007](ADR-007-front.md) | Technologia frontu – decyzja otwarta | zastąpiona przez ADR-009 | Oskar |
 | [008](ADR-008-subagenci.md) | Trzech subagentów: reviewer, tester, analityk-wymagan | przyjęta | Mateusz |
+| [009](ADR-009-front-react-vite.md) | Front w React + Vite + TypeScript, mapa MapLibre + OpenFreeMap | przyjęta | Adrian |
 
 ## Szablon
 

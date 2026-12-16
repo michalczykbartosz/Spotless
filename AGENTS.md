@@ -28,7 +28,8 @@ Szczegóły: `docs/02-wizja-i-persony.md`, reguły biznesowe: `docs/04-wymagania
 ## 3. Technologia i polecenia
 
 - Backend: ASP.NET Core **.NET 10**, EF Core 10, PostgreSQL 16 + PostGIS (Docker), Swagger, testy xUnit v3.
-- Front: **nieustalony** (decyzja otwarta, `docs/decyzje/ADR-007-front.md`). Nie twórz frontu bez polecenia.
+- Front: **React + Vite + TypeScript** w `src/Spotless.Web` (`docs/decyzje/ADR-009-front-react-vite.md`).
+  Pracuj tylko w `src/Spotless.Web/src/pages/<twój-panel>/`; pliki wspólne frontu zmieniaj małymi PR-ami.
 - System zespołu: Windows. Polecenia piszemy tak, żeby działały w Git Bash.
 
 | Cel | Polecenie (z katalogu głównego repo) |
@@ -38,6 +39,9 @@ Szczegóły: `docs/02-wizja-i-persony.md`, reguły biznesowe: `docs/04-wymagania
 | Testy | `dotnet test Spotless.sln` |
 | Uruchomienie API | `dotnet run --project src/Spotless.Api` (Swagger: `/swagger`, zdrowie: `/health`) |
 | Nowa migracja | skill `migracja-ef` (nigdy „na skróty”) |
+| Front – instalacja | `cd src/Spotless.Web && npm install` |
+| Front – uruchomienie | `cd src/Spotless.Web && npm run dev` (http://localhost:5173) |
+| Front – build | `cd src/Spotless.Web && npm run build` |
 
 Przed stwierdzeniem „gotowe” zawsze uruchom `dotnet build` i `dotnet test`. CI (`.github/workflows/build.yml`)
 robi to samo na każdym PR.
@@ -53,6 +57,12 @@ src/Spotless.Api/
   Modules/Companies/      Osoba 3 – Oskar   – parking firmowy B2B poza godzinami pracy
   Modules/Access/         Osoba 4 – Bartosz – szlaban, uprawnienia, dziennik wjazdów
   Modules/Support/        Osoba 5 – Mateusz – zgłoszenia „miejsce zajęte”, miejsca zastępcze
+src/Spotless.Web/         front React + Vite (wspólne: App.tsx, layout/, styles/, api/, components/)
+  src/pages/kierowca/     Wiktor
+  src/pages/wlasciciel/   Adrian
+  src/pages/b2b/          Oskar
+  src/pages/gate/         Bartosz
+  src/pages/wsparcie/     Mateusz
 tests/Spotless.Api.Tests/ testy jednostkowe czystych reguł
 docs/                     dokumentacja projektowa (zacznij od docs/README.md)
 .claude/                  ustawienia agenta, hooki, skille, subagenci

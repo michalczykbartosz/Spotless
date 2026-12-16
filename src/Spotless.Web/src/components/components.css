@@ -1,0 +1,218 @@
+/* Style wspólnych komponentów. */
+
+.card {
+  padding: 22px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.card-title {
+  margin: 0;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-tile {
+  padding: 18px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.stat-label {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.stat-value {
+  margin-top: 6px;
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.stat-hint {
+  margin-top: 2px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.stat-tile-dark {
+  border-color: transparent;
+  background: var(--color-primary-dark);
+  color: #fff;
+}
+
+.stat-tile-dark .stat-label,
+.stat-tile-dark .stat-hint {
+  color: var(--color-primary-soft);
+}
+
+.loader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  color: var(--color-text-muted);
+}
+
+.loader-dot {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px 18px;
+  border: 1px solid #F3C4BF;
+  border-radius: var(--radius-sm);
+  background: #FDF3F2;
+  color: var(--color-text);
+}
+
+.error-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.error-hint {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.api-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  color: var(--color-primary-soft);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.api-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #8A93B2;
+}
+
+.api-ok .api-dot { background: #34D399; }
+.api-down { color: #FFC9C4; }
+.api-down .api-dot { background: #F87171; }
+
+.coming-soon {
+  padding: 40px 0;
+  text-align: center;
+}
+
+.coming-soon h2 {
+  margin-top: 14px;
+}
+
+/* menu panelu */
+
+.panel-nav-side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  position: sticky;
+  top: calc(var(--header-height) + 20px);
+}
+
+.panel-nav-side .panel-nav-link {
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: var(--color-text-soft);
+  font-weight: 600;
+}
+
+.panel-nav-side .panel-nav-link:hover {
+  background: var(--color-bg);
+  text-decoration: none;
+}
+
+.panel-nav-side .panel-nav-link.active {
+  background: #E6ECFD;
+  color: var(--color-primary);
+}
+
+.panel-nav-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.panel-nav-tabs .panel-nav-link {
+  margin-bottom: -1px;
+  padding: 12px 16px;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.panel-nav-tabs .panel-nav-link:hover {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.panel-nav-tabs .panel-nav-link.active {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* pole ID (dev) */
+
+.dev-id {
+  padding: 16px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.dev-id-input {
+  width: 380px;
+}
+
+.dev-id-error {
+  color: var(--color-danger);
+}

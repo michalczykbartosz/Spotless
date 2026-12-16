@@ -21,6 +21,17 @@ dotnet run
 Swagger: adres z konsoli + `/swagger` (np. http://localhost:5190/swagger).
 W trybie Development baza sama aktualizuje się do najnowszej migracji.
 
+## Frontend
+
+React + Vite + TypeScript w `src/Spotless.Web` (decyzja: `docs/decyzje/ADR-009-front-react-vite.md`).
+Potrzebny Node.js 20+. Uruchomienie, struktura i typowe problemy: [`src/Spotless.Web/README.md`](src/Spotless.Web/README.md).
+
+```bash
+cd src/Spotless.Web
+npm install
+npm run dev        # http://localhost:5173 (API: dotnet run --project src/Spotless.Api --launch-profile http)
+```
+
 **Pierwsza migracja** – robi ją JEDNA osoba, zaraz po wrzuceniu szkieletu, i commituje do `main`:
 
 ```bash
@@ -93,5 +104,5 @@ Geografia: `new Point(lng, lat) { SRID = 4326 }` – najpierw długość!
 
 ## Do ustalenia w grupie
 
-- front: Blazor czy React/Vue (mapa: MapLibre + OpenFreeMap)
+- ~~front: Blazor czy React/Vue~~ – ustalone: React + Vite (ADR-009)
 - kto robi wspólne rzeczy: logowanie i role (tokeny, Argon2, 2FA, Google/Apple)

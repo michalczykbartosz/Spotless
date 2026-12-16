@@ -1,0 +1,37 @@
+/* Tokeny wyglądu z makiet Spotless. Wspólne: zmiany tylko małym, uzgodnionym PR-em. */
+:root {
+  /* marka */
+  --color-primary: #1747D6;        /* niebieski Spotless: przyciski, linki, akcenty */
+  --color-primary-dark: #0F1E4D;   /* granat: górny pasek, ciemne kafelki, GateKeeper */
+  --color-primary-soft: #9DB5FF;   /* jasny niebieski: etykiety na ciemnym tle */
+
+  /* tło i tekst */
+  --color-bg: #F4F6FB;
+  --color-surface: #FFFFFF;
+  --color-text: #0E1530;
+  --color-text-muted: #5A6385;
+  --color-text-soft: #4A5375;
+  --color-border: #E3E7F2;
+  --color-divider: #EEF1F7;
+
+  /* stany */
+  --color-success: #0E7A4F;        /* WPUSZCZONY, OK */
+  --color-warning: #B45309;        /* ODMOWA, uwaga */
+  --color-warning-border: #F2B544;
+  --color-danger: #C2261C;         /* ewakuacja, błędy */
+
+  /* typografia */
+  --font-heading: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace; /* tablice rejestracyjne */
+
+  /* kształty */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 18px;
+  --shadow-card: 0 1px 2px rgba(14, 21, 48, .06), 0 4px 16px rgba(14, 21, 48, .06);
+
+  /* układ (tylko desktop) */
+  --content-max: 1440px;
+  --header-height: 64px;
+}

@@ -489,3 +489,7 @@ uploads/
 # Claude Code – prywatne ustawienia i notatki (nie trafiają do repo)
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Front (src/Spotless.Web) – zależności i build
+node_modules/
+src/Spotless.Web/dist/
